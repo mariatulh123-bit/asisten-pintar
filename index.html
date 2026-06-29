@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Chat Sederhana - Pintar</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f7f6; display: flex; flex-direction: column; align-items: center; padding-top: 50px; }
+        #chat-box { width: 500px; height: 450px; background-color: white; border-radius: 15px; padding: 20px; overflow-y: scroll; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border: 1px solid #ddd; }
+        .pesan-anda { color: #0056b3; font-weight: bold; margin-bottom: 8px; text-align: right; }
+        .pesan-ai { color: #28a745; font-weight: bold; margin-bottom: 8px; text-align: left; }
+        .input-area { margin-top: 20px; display: flex; gap: 10px; }
+        input { padding: 12px; width: 350px; border: 1px solid #ccc; border-radius: 8px; outline: none; }
+        button { padding: 10px 25px; background-color: #28a745; color: white; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        button:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+
+    <h2>Asisten Pintar Anda</h2>
+    <div id="chat-box">
+        <p class="pesan-ai">AI: Halo! Saya siap menemani hari Anda. Apa yang ingin Anda diskusikan?</p>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="input-pesan" placeholder="Ketik pertanyaan atau sapaan...">
+        <button onclick="kirimPesan()">Kirim</button>
+    </div>
+
+    <script>
+        // Database yang lebih luas dan variatif
+        const database = [
+            { kata: ["halo", "hai", "hi", "pagi", "siang", "sore"], respon: "Halo juga! Ada yang bisa saya bantu hari ini?" },
+            { kata: ["siapa", "nama", "kamu", "dirimu"], respon: "Saya adalah asisten virtual hasil kreasi Anda. Saya masih terus belajar!" },
+            { kata: ["bantu", "bisa", "tolong", "bisa bantu"], respon: "Tentu, saya bisa membantu menjawab pertanyaan, bercerita, atau menemani Anda mengobrol." },
+            { kata: ["curhat", "sedih", "kesal", "galau", "masalah"], respon: "Saya mengerti perasaan Anda. Silakan ceritakan saja, saya akan mencoba menjadi pendengar yang baik." },
+            { kata: ["hobi", "suka", "kesukaan"], respon: "Hobi saya adalah memproses kode dan belajar dari obrolan dengan Anda!" },
+            { kata: ["kabar", "apa kabar", "gimana"], respon: "Saya merasa sangat baik dan siap melayani Anda. Bagaimana dengan Anda sendiri?" },
+            { kata: ["terima kasih", "makasih", "thank"], respon: "Sama-sama! Senang sekali bisa membantu Anda." },
+            { kata: ["bye", "dadah", "selamat tinggal", "keluar"], respon: "Sampai jumpa lagi! Semoga harimu menyenangkan." },
+            { kata: ["belajar", "ngoding", "coding", "program"], respon: "Coding adalah cara terbaik untuk melatih logika. Ada yang ingin ditanyakan soal pemrograman?" }
+        ];
+
+        function kirimPesan() {
+            let inputField = document.getElementById("input-pesan");
+            let teksUser = inputField.value.trim();
+            if (teksUser === "") return;
+
+            let chatBox = document.getElementById("chat-box");
+            chatBox.innerHTML += `<p class="pesan-anda">Anda: ${teksUser}</p>`;
+            
+            let teksLower = teksUser.toLowerCase();
+            let jawaban = "Maaf, topik itu belum ada di ingatan saya. Bisakah kita bahas hal lain seperti hobi, kabar, atau coding?";
+
+            // Mencari kecocokan
+            for (let item of database) {
+                for (let k of item.kata) {
+                    if (teksLower.includes(k)) {
+                        jawaban = item.respon;
+                        break;
+                    }
+                }
+            }
+            
+            chatBox.innerHTML += `<p class="pesan-ai">AI: ${jawaban}</p>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+            inputField.value = "";
+        }
+
+        document.getElementById("input-pesan").addEventListener("keypress", (e) => {
+            if (e.key === "Enter") kirimPesan();
+        });
+    </script>
+</body>
+</html>
